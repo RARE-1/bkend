@@ -4,9 +4,11 @@ from jose import JWTError, jwt
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
 from datetime import datetime, timedelta
-from . import models, database
+from . import models
+from .database import SessionLocal
 from dotenv import load_dotenv
 import os
+# ... rest of auth.py
 
 load_dotenv()
 
@@ -23,7 +25,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # Create DB session
 def get_db():
-    db = database.SessionLocal()
+    db = SessionLocal()
     try:
         yield db
     finally:

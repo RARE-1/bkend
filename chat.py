@@ -2,16 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from together import Together
 import os
-
-import auth
-import models
-import schemas
-
+from . import auth
+from . import models
+from . import schemas
 from dotenv import load_dotenv
+# ... rest of chat.py
 load_dotenv()
-
+# bcd2dd05a7e39583b65eab3b13a6f825744234645d15604203de39ec1058e831
 router = APIRouter()
-client = Together(api_key=os.getenv("bcd2dd05a7e39583b65eab3b13a6f825744234645d15604203de39ec1058e831"))
+client = Together(api_key=os.getenv("https://veterinary-boat-amsterdam-opposed.trycloudflare.com/v1"))
 
 @router.post("/chat")
 def chat(request: schemas.ChatRequest, db: Session = Depends(auth.get_db), user: models.User = Depends(auth.get_current_user)):
